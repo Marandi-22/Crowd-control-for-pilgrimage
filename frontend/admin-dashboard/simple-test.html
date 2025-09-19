@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Video Test</title>
+    <style>
+        body { background: black; color: white; padding: 20px; font-family: Arial; }
+        video { width: 800px; height: 450px; border: 2px solid lime; }
+        .status { font-size: 20px; margin: 20px 0; }
+        .working { color: lime; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🎥 Original CCTV Video Test</h1>
+
+    <video id="testVideo" controls autoplay>
+        <source src="/assets/cctv .mp4" type="video/mp4">
+        Video not supported
+    </video>
+
+    <div id="status" class="status">⏳ Testing video...</div>
+
+    <script>
+        const video = document.getElementById('testVideo');
+        const status = document.getElementById('status');
+
+        video.addEventListener('loadstart', () => {
+            status.textContent = '⏳ Loading original CCTV video...';
+            status.className = 'status';
+        });
+
+        video.addEventListener('canplay', () => {
+            status.textContent = '✅ SUCCESS! Original video is working!';
+            status.className = 'status working';
+        });
+
+        video.addEventListener('error', () => {
+            status.textContent = '❌ FAILED! Video cannot load.';
+            status.className = 'status error';
+        });
+
+        console.log('Testing: /assets/cctv .mp4');
+    </script>
+</body>
+</html>

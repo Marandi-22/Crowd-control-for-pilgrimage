@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Test</title>
+    <style>
+        body { background: black; color: white; padding: 20px; }
+        video { width: 800px; height: 450px; border: 2px solid lime; }
+        .error { color: red; font-size: 18px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🎥 Video File Test</h1>
+
+    <h2>Test 1: Direct AVI file</h2>
+    <video controls id="aviVideo">
+        <source src="/assets/processed/cctv_web_compatible.avi" type="video/avi">
+        Your browser does not support AVI format
+    </video>
+    <div id="aviStatus" class="error">Loading AVI...</div>
+
+    <h2>Test 2: Original MP4 file</h2>
+    <video controls id="mp4Video">
+        <source src="/assets/processed/cctv_with_detections.mp4" type="video/mp4">
+        Your browser does not support MP4 format
+    </video>
+    <div id="mp4Status" class="error">Loading MP4...</div>
+
+    <h2>Test 3: Final Web-Compatible MP4</h2>
+    <video controls id="finalVideo">
+        <source src="/assets/processed/cctv_final.mp4" type="video/mp4">
+        Your browser does not support MP4 format
+    </video>
+    <div id="finalStatus" class="error">Loading Final MP4...</div>
+
+    <script>
+        // Test AVI video
+        const aviVideo = document.getElementById('aviVideo');
+        const aviStatus = document.getElementById('aviStatus');
+
+        aviVideo.addEventListener('loadstart', () => {
+            aviStatus.textContent = '⏳ AVI: Loading...';
+            aviStatus.style.color = 'yellow';
+        });
+
+        aviVideo.addEventListener('canplay', () => {
+            aviStatus.textContent = '✅ AVI: Working!';
+            aviStatus.style.color = 'lime';
+        });
+
+        aviVideo.addEventListener('error', (e) => {
+            aviStatus.textContent = '❌ AVI: Failed to load - ' + e.message;
+            aviStatus.style.color = 'red';
+        });
+
+        // Test MP4 video
+        const mp4Video = document.getElementById('mp4Video');
+        const mp4Status = document.getElementById('mp4Status');
+
+        mp4Video.addEventListener('loadstart', () => {
+            mp4Status.textContent = '⏳ MP4: Loading...';
+            mp4Status.style.color = 'yellow';
+        });
+
+        mp4Video.addEventListener('canplay', () => {
+            mp4Status.textContent = '✅ MP4: Working!';
+            mp4Status.style.color = 'lime';
+        });
+
+        mp4Video.addEventListener('error', (e) => {
+            mp4Status.textContent = '❌ MP4: Failed to load';
+            mp4Status.style.color = 'red';
+        });
+
+        // Test Final MP4 video
+        const finalVideo = document.getElementById('finalVideo');
+        const finalStatus = document.getElementById('finalStatus');
+
+        finalVideo.addEventListener('loadstart', () => {
+            finalStatus.textContent = '⏳ Final MP4: Loading...';
+            finalStatus.style.color = 'yellow';
+        });
+
+        finalVideo.addEventListener('canplay', () => {
+            finalStatus.textContent = '✅ Final MP4: Working!';
+            finalStatus.style.color = 'lime';
+        });
+
+        finalVideo.addEventListener('error', (e) => {
+            finalStatus.textContent = '❌ Final MP4: Failed to load';
+            finalStatus.style.color = 'red';
+        });
+
+        console.log('Testing video files...');
+        console.log('AVI path: /assets/processed/cctv_web_compatible.avi');
+        console.log('MP4 path: /assets/processed/cctv_with_detections.mp4');
+        console.log('Web MP4 path: /assets/processed/cctv_web_compatible.mp4');
+    </script>
+</body>
+</html>

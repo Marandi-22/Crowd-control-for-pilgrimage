@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdWatch Pro - Analytics Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="video-analysis.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-video"></i>
+                    <h1>CrowdWatch Pro</h1>
+                </div>
+                <div class="breadcrumb">
+                    <span>Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Live Monitoring</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="status-indicator">
+                    <div class="status-dot" id="connectionStatus"></div>
+                    <span id="statusText">Connected</span>
+                </div>
+                <div class="current-time" id="currentTime"></div>
+                <button class="emergency-btn" id="emergencyBtn">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Emergency
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Statistics Overview -->
+            <section class="stats-section">
+                <div class="stat-card people-count">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="peopleCount">0</h3>
+                        <p>People Detected</p>
+                        <span class="stat-change" id="peopleChange">+0 from last hour</span>
+                    </div>
+                </div>
+                <div class="stat-card density">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-area"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="densityValue">0.0</h3>
+                        <p>Density (p/m²)</p>
+                        <span class="stat-change" id="densityChange">Normal levels</span>
+                    </div>
+                </div>
+                <div class="stat-card queue-time">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="queueTime">0</h3>
+                        <p>Avg Queue Time (min)</p>
+                        <span class="stat-change" id="queueChange">Within target</span>
+                    </div>
+                </div>
+                <div class="stat-card alert-level">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="alertLevel">Safe</h3>
+                        <p>Current Status</p>
+                        <span class="stat-change" id="alertChange">All systems normal</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Dashboard Grid -->
+            <section class="dashboard-grid">
+                <!-- Camera Feeds -->
+                <div class="panel camera-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-video"></i> Live Camera Feeds</h2>
+                        <div class="panel-controls">
+                            <button class="btn-secondary" id="fullscreenBtn">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button class="btn-secondary" id="settingsBtn">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="camera-grid" id="cameraGrid">
+                        <!-- Camera feeds will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Video Analysis Details -->
+                <div class="panel video-analysis-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-chart-bar"></i> YOLOv8 Video Analysis</h2>
+                        <div class="panel-controls">
+                            <span class="analysis-timestamp" id="analysisTimestamp">Last analyzed: Today</span>
+                        </div>
+                    </div>
+                    <div class="video-analysis-content">
+                        <div class="analysis-card" id="cctvAnalysis">
+                            <div class="analysis-header">
+                                <i class="fas fa-video"></i>
+                                <span>CCTV Camera 1</span>
+                                <span class="video-date">2024-03-15</span>
+                            </div>
+                            <div class="analysis-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Average People</span>
+                                    <span class="stat-value">5.1</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Peak Count</span>
+                                    <span class="stat-value">9</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Duration</span>
+                                    <span class="stat-value">25.4s</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Detection Rate</span>
+                                    <span class="stat-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="summary-card">
+                            <h3><i class="fas fa-chart-pie"></i> CCTV Analysis Summary</h3>
+                            <div class="summary-stats">
+                                <div class="summary-item">
+                                    <span class="summary-label">Current People Count</span>
+                                    <span class="summary-value" id="totalPeopleSum">5.1 avg</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Camera Coverage</span>
+                                    <span class="summary-value">Main Entrance</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Peak Detection</span>
+                                    <span class="summary-value">9 people</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">YOLOv8 Model</span>
+                                    <span class="summary-value">v8n (active)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts & Notifications -->
+                <div class="panel alerts-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-bell"></i> Recent Alerts</h2>
+                        <div class="panel-controls">
+                            <button class="btn-secondary" id="clearAlertsBtn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="alerts-content" id="alertsContainer">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="panel actions-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    </div>
+                    <div class="actions-grid">
+                        <button class="action-btn lockdown" id="lockdownBtn">
+                            <i class="fas fa-lock"></i>
+                            <span>Lockdown</span>
+                        </button>
+                        <button class="action-btn evacuate" id="evacuateBtn">
+                            <i class="fas fa-door-open"></i>
+                            <span>Evacuate</span>
+                        </button>
+                        <button class="action-btn backup" id="backupBtn">
+                            <i class="fas fa-save"></i>
+                            <span>Backup</span>
+                        </button>
+                        <button class="action-btn report" id="reportBtn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Report</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/shared/websocket-client.js"></script>
+    <script src="components/CameraFeeds.js"></script>
+    <script src="components/CrowdHeatmap.js"></script>
+    <script src="components/AlertPanel.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
